@@ -1,0 +1,12 @@
+streamlit>=1.50
+ultralytics>=8.3.0
+opencv-python>=4.10,<5   # bản 5.x chưa có bản dựng sẵn cho Mac, pip sẽ phải biên dịch rất lâu
+torch>=2.1
+torchvision>=0.16
+timm>=1.0.9             # MobileNetV4 cho M2
+imageio>=2.31
+imageio-ffmpeg>=0.4.9
+numpy
+pandas
+altair>=5
+pyyaml

@@ -1,0 +1,38 @@
+# Cấu hình ứng dụng phát hiện té ngã – Nhóm 05
+# Đường dẫn tính từ thư mục chứa app.py
+
+device: cpu             # auto | cpu | cuda | mps  (tạm để cpu: đang loại trừ lỗi trên GPU Mac)
+
+video:
+  max_duration_s: 600   # video dài hơn sẽ chỉ phân tích phần đầu
+  output_max_side: 960  # cạnh dài tối đa của video kết quả (px)
+
+# ---------------- M1: YOLO11 + luật thời gian ----------------
+yolo:
+  weights: weights/yolo_best.pt
+  imgsz: 640
+  det_conf: 0.25        # ngưỡng để vẽ box
+  fallen_class: fallen  # tên lớp "người đã ngã" trong data.yaml lúc train
+  batch: 16
+  # Luật mức video (chọn trên tập val, xem báo cáo)
+  rule_conf: 0.5        # c: độ tin cậy tối thiểu của box fallen
+  rule_tau_s: 1.0       # tau: số giây liên tiếp có người fallen thì cảnh báo
+  sample_fps: 3         # số khung phân tích mỗi giây (ngưỡng c, tau được chọn ở 3 fps)
+
+# ---------------- M2: CNN + LSTM phân loại clip ----------------
+# Kiến trúc (MobileNetV4-Conv-Small + LSTM 128) được đọc từ chính file checkpoint.
+lstm:
+  default: E1
+  variants:
+    E1:
+      label: "E1 – CNN đóng băng"
+      weights: weights/cnn_lstm_E1.pth
+      threshold: 0.6      # chọn trên tập val
+    E2:
+      label: "E2 – CNN tinh chỉnh"
+      weights: weights/cnn_lstm_E2.pth
+      threshold: 0.5      # chọn trên tập val
+  clip_sec: 3.2           # 16 khung trong 3,2 giây, giống lúc train
+  # Suy luận trên video dài: cửa sổ trượt
+  stride_s: 1.0
+  batch: 8

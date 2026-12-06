@@ -1,0 +1,23 @@
+# Nhật ký chạy
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+
+# Trọng số và video: không đưa lên GitHub (file lớn)
+weights/*.pt
+weights/*.pth
+weights/*.onnx
+samples/*
+!samples/.gitkeep
+
+# Đầu ra train (checkpoint, cache đặc trưng, video minh họa có người thật)
+M1_*/output/
+M2_*/output/
+
+# bản sao trọng số cho Hugging Face
+hf_space/weights/

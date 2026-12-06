@@ -1,0 +1,6 @@
+[server]
+maxUploadSize = 1024
+showEmailPrompt = false
+
+[theme]
+primaryColor = "#d1495b"
