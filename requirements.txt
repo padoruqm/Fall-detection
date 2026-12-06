@@ -1,3 +1,5 @@
+# Bản PyTorch chỉ CPU (nhẹ hơn nhiều, cần cho Streamlit Community Cloud)
+--extra-index-url https://download.pytorch.org/whl/cpu
 streamlit>=1.50
 ultralytics>=8.3.0
 opencv-python>=4.10,<5   # bản 5.x chưa có bản dựng sẵn cho Mac, pip sẽ phải biên dịch rất lâu

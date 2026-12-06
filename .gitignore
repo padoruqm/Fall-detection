@@ -8,9 +8,7 @@ __pycache__/
 venv/
 .DS_Store
 
-# Trọng số và video: không đưa lên GitHub (file lớn)
-weights/*.pt
-weights/*.pth
+# Video: không đưa lên GitHub (trọng số được đưa lên để chạy Streamlit Cloud)
 weights/*.onnx
 samples/*
 !samples/.gitkeep
